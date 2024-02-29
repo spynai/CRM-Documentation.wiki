@@ -147,17 +147,27 @@ The API accepts the following request body:
 }
 ```
 
-The returned object from the endpoint contains the analysis.
+The returned object from the endpoint contains the data analysis.
 
 ```javascript
 {
-    "recordId": string | null,
+    "sentiment": {
+        "rating": "POSITIVE" | "NEGATIVE" | "NEUTRAL",
+        "explanation": string,
+    },
+    "user_summary": {
+         "activity": string,
+         "nutrition": string,
+     },
+    "trainer_feedback": {
+        "success": string,
+        "improvements": string,
+    },
     "success": boolean,
     "status": number {
-	200: "successful client creation",
-	400: "missing client credentials",
+	200: "successfully generated data analysis",
 	500: "internal server error",
-	510: "error creating client account in fit hub"
+	510: "error generating data analysis"
     },
     "error": string | null
 }
