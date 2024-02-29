@@ -8,39 +8,34 @@ We'll provide you with a unique api key and api secret. You'll need these creden
 
 ## Step 2: Authenticate User Credentials
 
-Before accessing the Fit Hub app api, it is necessary for your app users to be authenticated. Send an authentication request to the following endpoint using the library of your choice or the terminal:
+Before accessing the Fit Hub CRM API, it is necessary for your users to be authenticated. Send an authentication request to the following endpoint using the library of your choice or the terminal:
 
-`https://us-central1-chat-6f260.cloudfunctions.net/corporateApiAuthentication`
+`https://us-central1-chat-6f260.cloudfunctions.net//generate-token`
 
-This is a POST API that accepts 4 arguments in its body (and 2 optional fields):
+This is a POST API that accepts 2 arguments in its body:
 
 ```javascript
 {
-    "name": string, // user name
-    "email": string, // unique user email
-    "api_key": string, // provided credential
-    "api_secret": string, // provided credential
-    "sub_organization_id": string, // (optional) corporate/organization id of the user  
-    "sub_organization_name": string, // (optional) corporate/organization name of the user  
+    "apiKey": string, // provided credential
+    "apiSecret": string, // provided credential
 }
 ```
 
 Example usage for the above API:
 
-`curl -H 'Content-Type: application/json' -X POST -d '{"data": { "name": "", "email": "", "api_key": "", "api_secret": "" }}' 'https://us-central1-chat-6f260.cloudfunctions.net/corporateApiAuthentication'`
+`curl -H 'Content-Type: application/json' -X POST -d '{"data": { "apiKey": "", "apiSecret": "" }}' 'https://us-central1-chat-6f260.cloudfunctions.net/generate-token'`
 
-The returned object from the endpoint is a json blob with the following data structure:
+The returned object from the endpoint is an authorization token that needs to be provided in all subsequent endpoint calls.
 
 ```javascript
 {
     "token": string | null,
     "success": boolean,
     "status": number {
-	200: "successfully signed in user",
+	200: "successful authentication",
 	400: "missing credentials in query",
 	410: "invalid credentials in query",
-	500: "internal server error",
-	510: "error creating user account in fit hub"
+	500: "internal server error"
     },
     "error": string | null
 }
@@ -48,11 +43,121 @@ The returned object from the endpoint is a json blob with the following data str
 
 Parse and retrieve the token from the response body. The received token is a Json Web Token (JWT) that'll be used to securely access all Fit Hub API endpoints. This token remains valid for 1 hour after which it needs to be generated again for each subsequent API access.
 
-## Step 3: Access the Fit Hub experience
+## Step 3: Create a client 
 
-After authenticating user credentials and receiving the token, Fit Hub app experience can be accessed from within your app using the endpoint:
+Before being able to run analysis on any client, it will be important to create a one time client record on Fit Hub's end for ease of access in subsequent API calls. Pass in the previously received token in the header. When onboarding a new client, send a request to the following endpoint:
 
-`https://chat-6f260.web.app/corporation?token=<received token from authentication api>`
+`https://us-central1-chat-6f260.cloudfunctions.net//create-client`
 
-You can integrate the endpoint as an iframe, webview or redirect your users to the web.
+The API accepts the following request body:
 
+```javascript
+{
+    clientId?: string;
+    trainerId?: string;
+    companyName?: string | null; // optional
+}
+```
+
+Example usage for the above API:
+
+`curl -H 'Content-Type: application/json' -H 'Authorization: <AUTH_TOKEN>' -X POST -d '{"data": { "clientId": "", "trainerId": ""}}' 'https://us-central1-chat-6f260.cloudfunctions.net/create-client'`
+
+The returned object from the endpoint contains record Id (permanent until the client is deleted from our records) for the created client if the API call was a success. Please save the recordId on your end as it can be used to validate records when necessary. 
+
+```javascript
+{
+    "recordId": string | null,
+    "success": boolean,
+    "status": number {
+	200: "successful client creation",
+	400: "missing client credentials",
+	500: "internal server error",
+	510: "error creating client account in fit hub"
+    },
+    "error": string | null
+}
+```
+
+## Step 4: Run Client Analysis
+
+Finally run the client analysis to get necessary insights about the trainer-client interactions and feedback on how to improve your customer engagement.
+
+`https://us-central1-chat-6f260.cloudfunctions.net//create-analysis`
+
+The API accepts the following request body:
+
+```javascript
+{
+    "recordId?": string; // use either the recordId or {clientId, trainerId} pair to refer to the client record
+    "clientId?": string;
+    "trainerId?": string;
+    "chatData": { // messaging data between trainer - client to be analyzed
+        "messages": [
+            {
+                "role": "trainer" | "client" | "system" | "assistant",
+                "body": string,
+                "created_at": ISOString,
+            },
+        ],
+        "media_links": string[],
+    },
+    "dietPlan": { // assigned diet plan to the client
+        "name": string,
+        "description": string,
+        "mealPlans": [
+            {
+                "id": string,
+                "created_at": ISOString,
+                "modified_at": ISOString,
+                "name": string,
+                "description": string,
+                "preferred_time": ISOString,
+                "foods": [
+                    {
+                        "id": string,
+                        "created_at": ISOString,
+                        "modified_at": ISOString,
+                        "quantity": number | string,
+                        "food_ingredient": {
+                            "id": string,
+                            "created_at": ISOString,
+                            "modified_at": ISOString,
+                            "name": string,
+                            "description": string,
+                            "unit_of_measure": string,
+                            "portion_size": string,
+                            "calories": string,
+                            "protein": string,
+                            "fat": string,
+                            "carbohydrates": string,
+                            "is_private": boolean,
+                            "is_allergen": boolean,
+                            "photo": string,
+                        },
+                    },
+                ],
+            },
+        ],
+
+
+    },
+    workoutPlan: { // assigned workout plan to the client
+    },
+}
+```
+
+The returned object from the endpoint contains the analysis.
+
+```javascript
+{
+    "recordId": string | null,
+    "success": boolean,
+    "status": number {
+	200: "successful client creation",
+	400: "missing client credentials",
+	500: "internal server error",
+	510: "error creating client account in fit hub"
+    },
+    "error": string | null
+}
