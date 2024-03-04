@@ -10,7 +10,7 @@ We'll provide you with a unique api key and api secret. You'll need these creden
 
 Before accessing the Fit Hub CRM API, it is necessary for your users to be authenticated. Send an authentication request to the following endpoint using the library of your choice or the terminal:
 
-`https://us-central1-chat-6f260.cloudfunctions.net//generate-token`
+`https://us-central1-chat-6f260.cloudfunctions.net/generateToken`
 
 This is a POST API that accepts 2 arguments in its body:
 
@@ -47,7 +47,7 @@ Parse and retrieve the token from the response body. The received token is a Jso
 
 Before being able to run analysis on any client, it will be important to create a one time client record on Fit Hub's end for ease of access in subsequent API calls. Pass in the previously received token in the header. When onboarding a new client, send a request to the following endpoint:
 
-`https://us-central1-chat-6f260.cloudfunctions.net//create-client`
+`https://us-central1-chat-6f260.cloudfunctions.net/createClient`
 
 The API accepts the following request body:
 
@@ -60,7 +60,7 @@ The API accepts the following request body:
 
 Example usage for the above API:
 
-`curl -H 'Content-Type: application/json' -H 'Authorization: Bearer <AUTH_TOKEN>' -X POST -d '{"data": { "clientId": "", "trainerId": ""}}' 'https://us-central1-chat-6f260.cloudfunctions.net/create-client'`
+`curl -H 'Content-Type: application/json' -H 'Authorization: #Bearer <AUTH_TOKEN>' -X POST -d '{"data": { "clientId": "", "trainerId": ""}}' 'https://us-central1-chat-6f260.cloudfunctions.net/create-client'`
 
 The returned object from the endpoint contains record Id (permanent until the client is deleted from our records) for the created client if the API call was a success. Please save the recordId on your end as it can be used to validate records when necessary. 
 
