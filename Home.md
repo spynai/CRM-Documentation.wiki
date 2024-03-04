@@ -57,9 +57,8 @@ The API accepts the following request body:
     trainerId: string;
 }
 ```
-
-Example usage for the above API:
 Note: Don't Forget the keyword "**Bearer**" before putting down the token in Authorization Header.
+Example usage for the above API:
 
 `curl -H 'Content-Type: application/json' -H 'Authorization: Bearer <AUTH_TOKEN>' -X POST -d '{"data": { "clientId": "", "trainerId": ""}}' 'https://us-central1-chat-6f260.cloudfunctions.net/create-client'`
 
