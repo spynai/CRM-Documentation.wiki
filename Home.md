@@ -74,7 +74,6 @@ The returned object from the endpoint contains record Id (permanent until the cl
         401: "token expired",
 	410: "invalid credentials in query",
 	500: "internal server error",
-	510: "error creating client account in fit hub"
     },
     "error": string | null
 }
