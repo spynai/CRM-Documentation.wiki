@@ -53,9 +53,8 @@ The API accepts the following request body:
 
 ```javascript
 {
-    clientId?: string;
-    trainerId?: string;
-    companyName?: string | null; // optional
+    clientId: string;
+    trainerId: string;
 }
 ```
 
