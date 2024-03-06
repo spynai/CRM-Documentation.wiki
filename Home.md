@@ -53,14 +53,27 @@ The API accepts the following request body:
 
 ```javascript
 {
-    clientId: string;
-    trainerId: string;
+  clientId: string;
+  trainerId: string;
+  headers: {
+    Content-Type: string;
+    Authorization: string;
+  };
 }
 ```
 Note: Don't Forget the keyword "**Bearer**" before putting down the token in Authorization Header.
 Example usage for the above API:
 
-`curl -H 'Content-Type: application/json' -H 'Authorization: Bearer <AUTH_TOKEN>' -X POST -d '{"data": { "clientId": "", "trainerId": ""}}' 'https://us-central1-chat-6f260.cloudfunctions.net/create-client'`
+`curl --location 'https://us-central1-chat-6f260.cloudfunctions.net/createClient' \
+--header 'Content-Type: application/json' \
+--data '{
+    "clientId": "",
+    "trainerId": "",
+    "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb21wYW55TmFtZSI6IkNPTVBBTllfUEZDIiwiaWF0IjoxNzA5NjIzOTUzLCJleHAiOjE3MTAyMjg3NTN9.8r-FaMDjOq6vbPAwvU0_47N_GMQAnn27k6BSj0_eU6"
+    }
+}'`
 
 The returned object from the endpoint contains record Id (permanent until the client is deleted from our records) for the created client if the API call was a success. Please save the recordId on your end as it can be used to validate records when necessary. 
 
