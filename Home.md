@@ -23,7 +23,7 @@ This is a POST API that accepts 2 arguments in its body:
 
 Example usage for the above API:
 
-`curl -H 'Content-Type: application/json' -X POST -d '{"data": { "apiKey": "", "apiSecret": "" }}' 'https://us-central1-chat-6f260.cloudfunctions.net/generate-token'`
+`curl -H 'Content-Type: application/json' -X POST -d '{"data": { "apiKey": "", "apiSecret": "" }}' 'https://us-central1-chat-6f260.cloudfunctions.net/generateToken'`
 
 The returned object from the endpoint is an authorization token that needs to be provided in all subsequent endpoint calls.
 
