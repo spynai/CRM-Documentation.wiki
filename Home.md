@@ -62,8 +62,7 @@ The API accepts the following request body:
   trainerId: string;
 }
 ```
-In addition to the request body, it's crucial to include specific headers when communicating with the API. Headers provide essential metadata about the request being made. The following headers are required to be included with each request:
-
+In addition to the request body, The API requires the following request header:
 ```javascript
 {
   x-forwarded-authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb21wYW55TmFtZSI6IkNPTVBBTllfUEZDIiwiaWF0IjoxNzEwMzU0ODA2LCJleHAiOjE3MTA5NTk2MDZ9.JQYTGaoRgyF_BIq3rea5h4d2hmuIGzo3CuYDggH_Xg
