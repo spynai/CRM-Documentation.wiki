@@ -60,24 +60,25 @@ The API accepts the following request body:
 {
   clientId: string;
   trainerId: string;
-  headers: {
-    Content-Type: string;
-    Authorization: string;
-  };
 }
 ```
-Note: Don't Forget the keyword "**Bearer**" before putting down the token in Authorization Header.
+In addition to the request body, it's crucial to include specific headers when communicating with the API. Headers provide essential metadata about the request being made. The following headers are required to be included with each request:
+
+```javascript
+{
+  x-forwarded-authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb21wYW55TmFtZSI6IkNPTVBBTllfUEZDIiwiaWF0IjoxNzEwMzU0ODA2LCJleHAiOjE3MTA5NTk2MDZ9.JQYTGaoRgyF_BIq3rea5h4d2hmuIGzo3CuYDggH_Xg
+}
+```
+
+Note: Don't Forget the keyword "**Bearer**" before putting down the token in **x-forwarded-authorization** Header.
 Example usage for the above API:
 
 `curl --location 'https://us-central1-chat-6f260.cloudfunctions.net/createClient' \
+--header 'x-forwarded-authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb21wYW55TmFtZSI6IkNPTVBBTllfUEZDIiwiaWF0IjoxNzEwMzU0ODA2LCJleHAiOjE3MTA5NTk2MDZ9.JQYTGaoRgyF_BIq3rea5h4d2hmuIGzo3CuYDggH_Xg' \
 --header 'Content-Type: application/json' \
 --data '{
     "clientId": "",
-    "trainerId": "",
-    "headers": {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb21wYW55TmFtZSI6IkNPTVBBTllfUEZDIiwiaWF0IjoxNzA5NjIzOTUzLCJleHAiOjE3MTAyMjg3NTN9.8r-FaMDjOq6vbPAwvU0_47N_GMQAnn27k6BSj0_eU6"
-    }
+    "trainerId": ""
 }'`
 
 The returned object from the endpoint contains record Id (permanent until the client is deleted from our records) for the created client if the API call was a success. Please save the recordId on your end as it can be used to validate records when necessary. 
