@@ -102,9 +102,9 @@ The API accepts the following request body:
 
 ```javascript
 {
-    "recordId?": string; // use either the recordId or {clientId, trainerId} pair to refer to the client record
-    "clientId?": string;
-    "trainerId?": string;
+    "recordId?": string, // use either the recordId or {clientId, trainerId} pair to refer to the client record
+    "clientId?": string,
+    "trainerId?": string,
     "chatData": { // messaging data between trainer - client to be analyzed
         "messages": [
             {
