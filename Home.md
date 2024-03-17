@@ -64,25 +64,29 @@ The API accepts the following request body:
   trainerId: string;
 }
 ```
+
 In addition to the request body, The API requires the following request header:
+
 ```javascript
 {
-  x-forwarded-authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb21wYW55TmFtZSI6IkNPTVBBTllfUEZDIiwiaWF0IjoxNzEwMzU0ODA2LCJleHAiOjE3MTA5NTk2MDZ9.JQYTGaoRgyF_BIq3rea5h4d2hmuIGzo3CuYDggH_Xg
+  x-forwarded-authorization: Bearer <AUTHORIZATION TOKEN>
 }
 ```
 
 Note: Don't Forget the keyword "**Bearer**" before putting down the token in **x-forwarded-authorization** Header.
+
 Example usage for the above API:
 
-`curl --location 'https://us-central1-chat-6f260.cloudfunctions.net/createClient' \
+```console
+curl --location 'https://us-central1-chat-6f260.cloudfunctions.net/createClient' \
 --header 'x-forwarded-authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb21wYW55TmFtZSI6IkNPTVBBTllfUEZDIiwiaWF0IjoxNzEwMzU0ODA2LCJleHAiOjE3MTA5NTk2MDZ9.JQYTGaoRgyF_BIq3rea5h4d2hmuIGzo3CuYDggH_Xg' \
 --header 'Content-Type: application/json' \
 --data '{
     "clientId": "",
     "trainerId": ""
-}'`
+}'```
 
-The returned object from the endpoint contains record Id (permanent until the client is deleted from our records) for the created client if the API call was a success. Please save the recordId on your end as it can be used to validate records when necessary. 
+The returned object from the endpoint contains the record Id (permanent until the client is deleted from our records) for the created client if the API call was a success. Please save the recordId on your end as it can be used to validate records when necessary. 
 
 ```javascript
 {
