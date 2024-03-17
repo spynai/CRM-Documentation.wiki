@@ -84,7 +84,8 @@ curl --location 'https://us-central1-chat-6f260.cloudfunctions.net/createClient'
 --data '{
     "clientId": "",
     "trainerId": ""
-}'```
+}'
+```
 
 The returned object from the endpoint contains the record Id (permanent until the client is deleted from our records) for the created client if the API call was a success. Please save the recordId on your end as it can be used to validate records when necessary. 
 
