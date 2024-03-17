@@ -101,7 +101,7 @@ The returned object from the endpoint contains record Id (permanent until the cl
 
 Finally run the client analysis to get necessary insights about the trainer-client interactions and feedback on how to improve your customer engagement.
 
-`https://us-central1-chat-6f260.cloudfunctions.net//create-analysis`
+`https://us-central1-chat-6f260.cloudfunctions.net//createAnalysis`
 
 The API accepts the following request body:
 
@@ -160,7 +160,7 @@ The API accepts the following request body:
 
 
     },
-    workoutPlan: { // assigned workout plan to the client
+    "workoutPlan": { // assigned workout plan to the client
     },
 }
 ```
