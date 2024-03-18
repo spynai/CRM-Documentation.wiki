@@ -114,61 +114,63 @@ The API accepts the following request body:
 
 ```javascript
 {
-    "recordId?": string, // use either the recordId or {clientId, trainerId} pair to refer to the client record
-    "clientId?": string,
-    "trainerId?": string,
-    "chatData": { // messaging data between trainer - client to be analyzed
-        "messages": [
-            {
-                "role": "trainer" | "client" | "system" | "assistant",
-                "body": string,
-                "created_at": ISOString,
-            },
-        ],
-        "media_links": string[],
-    },
-    "dietPlan": { // assigned diet plan to the client
-        "name": string,
-        "description": string,
-        "mealPlans": [
-            {
-                "id": string,
-                "created_at": ISOString,
-                "modified_at": ISOString,
-                "name": string,
-                "description": string,
-                "preferred_time": ISOString,
-                "foods": [
-                    {
-                        "id": string,
-                        "created_at": ISOString,
-                        "modified_at": ISOString,
-                        "quantity": number | string,
-                        "food_ingredient": {
+    "data": {
+        "recordId?": string, // use either the recordId or {clientId, trainerId} pair to refer to the client record
+        "clientId?": string,
+        "trainerId?": string,
+        "chatData": { // messaging data between trainer - client to be analyzed
+            "messages": [
+                {
+                    "role": "trainer" | "client" | "system" | "assistant",
+                    "body": string,
+                    "created_at": ISOString,
+                },
+            ],
+            "media_links": string[],
+        },
+        "dietPlan": { // assigned diet plan to the client
+            "name": string,
+            "description": string,
+            "mealPlans": [
+                {
+                    "id": string,
+                    "created_at": ISOString,
+                    "modified_at": ISOString,
+                    "name": string,
+                    "description": string,
+                    "preferred_time": ISOString,
+                    "foods": [
+                        {
                             "id": string,
                             "created_at": ISOString,
                             "modified_at": ISOString,
-                            "name": string,
-                            "description": string,
-                            "unit_of_measure": string,
-                            "portion_size": string,
-                            "calories": string,
-                            "protein": string,
-                            "fat": string,
-                            "carbohydrates": string,
-                            "is_private": boolean,
-                            "is_allergen": boolean,
-                            "photo": string,
+                            "quantity": number | string,
+                            "food_ingredient": {
+                                "id": string,
+                                "created_at": ISOString,
+                                "modified_at": ISOString,
+                                "name": string,
+                                "description": string,
+                                "unit_of_measure": string,
+                                "portion_size": string,
+                                "calories": string,
+                                "protein": string,
+                                "fat": string,
+                                "carbohydrates": string,
+                                "is_private": boolean,
+                                "is_allergen": boolean,
+                                "photo": string,
+                            },
                         },
-                    },
-                ],
-            },
-        ],
+                    ],
+                },
+            ],
 
 
-    },
-    "workoutPlan": { // assigned workout plan to the client
-    },
+        },
+        "workoutPlan": { // assigned workout plan to the client
+        },
+    }
 }
 ```
 
