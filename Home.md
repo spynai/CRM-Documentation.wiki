@@ -198,6 +198,7 @@ The returned object from the endpoint contains the data analysis.
     },
     "error": string | null
 }
+```
 
 ## Step 5: Submit Coach Feedback 
 
