@@ -60,8 +60,8 @@ The API accepts the following request body:
 
 ```javascript
 {
-  clientId: string;
-  trainerId: string;
+  "clientId": string,
+  "trainerId": string
 }
 ```
 
@@ -198,3 +198,49 @@ The returned object from the endpoint contains the data analysis.
     },
     "error": string | null
 }
+
+## Step 5: Submit Coach Feedback 
+
+Use the following endpoint to submit analysis feedback from the coach,
+
+`https://us-central1-chat-6f260.cloudfunctions.net/submitCoachFeedback`
+
+The API accepts the following request body:
+
+```javascript
+{
+  "rating": 0 | 1,
+  "feedback": string,
+  "chatId": string, // required
+  "analysisId": string, // required
+  "recordId?": string, // optional if clientId and trainerId are present
+  "clientId?": string, // optional if recordId is present
+  "trainerId?": string, // optional if recordId is present
+}
+```
+
+Example usage for the above API:
+
+```console
+curl --location 'https://us-central1-chat-6f260.cloudfunctions.net/submitCoachFeedback' \
+--header 'x-forwarded-authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb21wYW55TmFtZSI6IkNPTVBBTllfUEZDIiwiaWF0IjoxNzEwMzU0ODA2LCJleHAiOjE3MTA5NTk2MDZ9.JQYTGaoRgyF_BIq3rea5h4d2hmuIGzo3CuYDggH_Xg' \
+--header 'Content-Type: application/json' \
+--data '{
+    "chatId": "",
+    "analysisId": "",
+    "clientId": "",
+    "trainerId": "",
+    "rating": 1,
+    "feedback": "This was really helpful. Thanks!"
+}'
+```
+
+The returned object from the endpoint:
+
+```javascript
+{
+    "success": boolean,
+    "error": string | null,
+    "message": string | null,
+}
+```
