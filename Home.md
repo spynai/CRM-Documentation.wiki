@@ -178,6 +178,7 @@ The returned object from the endpoint contains the data analysis.
 
 ```javascript
 {
+    "chatId": string,
     "sentiment": {
         "rating": "POSITIVE" | "NEGATIVE" | "NEUTRAL",
         "explanation": string,
@@ -212,8 +213,8 @@ The API accepts the following request body:
 {
   "rating": 0 | 1,
   "feedback": string,
-  "chatId": string, // required
-  "analysisId": string, // required
+  "chatId"?: string, // required
+  "analysisId"?: string, // required
   "recordId?": string, // optional if clientId and trainerId are present
   "clientId?": string, // optional if recordId is present
   "trainerId?": string, // optional if recordId is present
